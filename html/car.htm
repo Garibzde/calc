@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abb</title>
+  <link href="../src/output.css" rel="stylesheet" />
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+  <header>
+    <nav class="w-full border-b bg-white">
+      <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+
+        <div class="flex items-center gap-2">
+          <img src="../img/ABB_Logo.png" class="w-24" alt="ABB Logo" />
+        </div>
+
+        <div class="hidden md:flex gap-8 text-gray-700 font-medium">
+          <a href="#" class="hover:text-blue-600">Fərdi</a>
+          <a href="#" class="hover:text-blue-600">Biznes</a>
+          <a href="#" class="hover:text-blue-600">Haqqımızda</a>
+          <a href="#" class="hover:text-blue-600">İnvestorlarla əlaqə</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-6 text-gray-700">
+          <button class="text-xl">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <span>AZ</span>
+          <span class="flex items-center gap-1">
+            <i class="fa-solid fa-phone"></i> 937
+          </span>
+          <button class="bg-blue-600 gap-2 text-white px-4 py-2 rounded-lg">
+            <i class="fa-solid fa-location-dot"></i>Xidmət şəbəkəsi
+          </button>
+        </div>
+
+        <button onclick="openM()" id="openMenu" class="md:hidden text-3xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <div id="mobMenu"
+        class="hidden md:hidden flex flex-col bg-white border-t px-4 py-4 text-gray-700 font-medium">
+        <a href="#" class="py-2">Fərdi</a>
+        <a href="#" class="py-2">Biznes</a>
+        <a href="#" class="py-2">Haqqımızda</a>
+        <a href="#" class="py-2">İnvestorlarla əlaqə</a>
+        <hr class="my-2" />
+        <div class="flex items-center justify-between py-2">
+          <span>AZ</span>
+          <span class="flex items-center gap-1">
+            <i class="fa-solid fa-phone"></i> 937
+          </span>
+          <button class="bg-blue-600 text-white px-4 py-2 rounded-lg">
+            <i class="fa-solid fa-location-dot"></i> Xidmət şəbəkəsi
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+ 
+  <main>
+    <div class="max-w-6xl mx-auto px-4 pt-10">
+
+      <h1 class="text-5xl font-bold text-center mb-12">İndi hesablayın</h1>
+
+      <div class="flex justify-center gap-8 mb-12 text-lg font-medium">
+        <a href="../index.htm" class="text-gray-500 hover:text-black">Kredit</a>
+        <a href="depozit.htm" class="text-gray-500 hover:text-black">Depozit</a>
+        <a href="car.htm" class="px-5 py-2 bg-black text-white rounded-2xl">Avtomobil krediti</a>
+        <a href="ipoteka.htm" class="text-gray-500 hover:text-black">İpoteka</a>
+      </div>
+
+      
+      <div class="flex gap-4 bg-gray-100 w-fit rounded-2xl p-1 mb-12">
+        <button class="calc-type active px-5 py-2 bg-white rounded-2xl shadow font-medium"
+                data-type="electric">Elektrik</button>
+        <button class="calc-type px-5 py-2 text-gray-600"
+                data-type="hybrid">Hibrid</button>
+        <button class="calc-type px-5 py-2 text-gray-600"
+                data-type="other">Digər</button>
+      </div>
+
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+
+        <div class="space-y-4">
+
+          
+          <div>
+            <p class="text-gray-800 text-lg font-medium mb-2">Avtomobilin qiyməti</p>
+
+            <div class="relative">
+              <span id="priceValue" class="absolute -top-1 right-0 text-black font-semibold">50000 ₼</span>
+            </div>
+
+            <input id="price" type="range" min="300" max="500000" value="50000"
+              class="w-full mt-6 h-3 bg-gray-200 rounded-full accent-blue-600">
+
+            <div class="flex justify-between text-gray-500 text-sm mt-1">
+              <span>300 ₼</span>
+              <span>500000 ₼</span>
+            </div>
+          </div>
+
+          
+          <div>
+            <p class="text-gray-800 text-lg font-medium mb-2">İlkin ödəniş faizi</p>
+
+            <div class="relative">
+              
+              <span id="downValue" class="absolute -top-1 right-0 text-black font-semibold">40 %</span>
+            </div>
+
+            <input id="down" type="range" min="10" max="90" value="40"
+              class="w-full mt-6 h-3 bg-gray-200 rounded-full accent-blue-600">
+
+            <div class="flex justify-between text-gray-500 text-sm mt-1">
+              <span>10 %</span>
+              <span>90 %</span>
+            </div>
+          </div>
+
+          
+          <div>
+            <p class="text-gray-800 text-lg font-medium mb-2">Kredit müddəti</p>
+
+            <div class="relative">
+              <span id="monthValue" class="absolute -top-1 right-0 text-black font-semibold">24 ay</span>
+            </div>
+
+            <input id="months" type="range" min="3" max="60" value="24"
+              class="w-full mt-6 h-3 bg-gray-200 rounded-full accent-blue-600">
+
+            <div class="flex justify-between text-gray-500 text-sm mt-1">
+              <span>3 ay</span>
+              <span>60 ay</span>
+            </div>
+          </div>
+
+        </div> 
+
+        
+        <div class="flex justify-center">
+          <div class="bg-[#1664EB] text-white rounded-[32px] px-10 py-14 w-[420px] text-center shadow-xl">  
+  
+          <p class="text-xl mb-4">Aylıq kredit ödənişi</p>
+          <p id="monthlyPay" class="text-5xl font-bold mb-8">1920.52 ₼</p>
+          <hr class="opacity-30 mb-8">
+
+
+            <div class="grid grid-cols-2 gap-8 text-left">
+
+              <div>
+                <p class="opacity-80 text-sm">Kredit məbləği</p>
+                <p id="creditAmount" class="font-bold text-2xl">40000 ₼</p>
+              </div>
+
+              <div>
+                <p class="opacity-80 text-sm">İllik faiz dərəcəsi</p>
+                <p id="yearlyRate" class="font-bold text-2xl">14 %</p>
+              </div>
+
+              <div>
+                <p class="opacity-80 text-sm">Komissiya (0.5%, min 20 AZN)</p>
+                <p id="commission" class="font-bold text-2xl">2000 ₼</p>
+              </div>
+
+              <div>
+                <p class="opacity-80 text-sm">Ümumi ödəniş</p>
+                <p id="totalPay" class="font-bold text-2xl">46092.48 ₼</p>
+              </div>
+
+            </div>
+
+            <a href="https://kredit.abb-bank.az/cash-loan?utm_source=abb-bank.az&utm_medium=loanpage&utm_campaign=cash-loan&_gl=1*n2p90k*_gcl_au*MTk3OTc4NzM2Ni4xNzY0OTY3Mjc4*_ga*NjEyNDYwNzQ2LjE3NjQ5NjcyNzg.*_ga_XS2V03MMNQ*czE3NjUzNjAyOTYkbzYkZzEkdDE3NjUzNjEwMjYkajQ1JGwwJGgw&_ga=2.100786306.2043099800.1765360296-612460746.1764967278"
+                        class="w-full block text-center pr-7 bg-white text-black py-4 rounded-2xl text-lg font-medium">
+                          Davam et
+                      </a>
+
+            
+          </div>
+        </div>
+        
+
+      </div> 
+
+    </div> 
+  </main>
+
+  <footer></footer>
+
+  <script src="../app.js"></script>
+  <script src="../js/car.js"></script>
+</body>
+
+</html>
